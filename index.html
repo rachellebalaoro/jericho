@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">
+    <meta name="viewport" content="width=device=width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <title>Jericho Convencido</title>
+</head>
+
+<body>
+
+    <div class="container">
+        <header class="animated">
+            <a href="#" class="logo">Jericho.</a>
+
+            <nav class="navbar">
+                <a href="#" class="active" data-target="home">Homepage</a>
+                <a href="#" data-target="course">Course/Subject</a>
+                <a href="#" data-target="activities">Activities</a>
+                <a href="#" data-target="reflection">Reflection</a>
+                <a href="#" data-target="about">About</a>
+            </nav>
+
+            <!-- Hamburger Menu -->
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </header>
+
+        <!-- HOME SECTION -->
+        <section id="home" class="home animated">
+            <div class="home-detail">
+                <h1>Jericho Convencido</h1>
+                <h2>P.E Major</h2>
+                <p>I am a Physical Education major dedicated to promoting health, fitness, and holistic well-being. Through hands-on training and academic study, I strive to understand how movement, sports, and active living improve quality of life. My goal is to inspire others to stay active, build discipline, and embrace a healthier lifestyle.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/jericho.convencido.30"><i class="ri-facebook-circle-fill"></i></a>
+                    <a href="mailto:jericho.convencido30@gmail.com"><i class="ri-mail-fill"></i></a>
+                    <a href="#"><i class="ri-whatsapp-fill"></i></a>
+                    <a href="#"><i class="ri-telegram-fill"></i></a>
+                </div>
+            </div>
+
+            <div class="home-image">
+                <div class="img-box">
+                    <img src="jericho.png" alt="">
+                </div>
+            </div>
+        </section>
+
+        <!-- COURSE SECTION -->
+        <section id="course" class="page">
+            <h1>Course Subject</h1>
+            <p>This is an introductory course that explores basic knowledge, skills and values in the use of technology for teaching and learning. It includes ICT policies and safety issues, media and technology in various content areas, learning lessons, teaching-learning experiences, and assessment tasks that utilize appropriate traditional and innovative technologies with social, ethical, and legal responsibility in the use of technology tools and resources.</p>
+        </section>
+
+        <!-- ACTIVITIES SECTION -->
+        <section id="activities" class="page">
+            <h1>Activities</h1>
+            <p>Put your activities content here.</p>
+        </section>
+
+        <!-- REFLECTION SECTION -->
+        <section id="reflection" class="page">
+            <h1>Reflection</h1>
+            <p>Put your reflection content here.</p>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="page">
+    <h1>About Me</h1>
+
+    <!-- Educational Background -->
+    <div class="about-item">
+        <i class="ri-school-fill about-icon"></i>
+        <div class="about-text">
+            <h2>Educational Background</h2>
+            <p>I completed my elementary education at Magsaysay Elementary School and continued my secondary studies at Vinzons Pilot High School, where I successfully graduated.</p>
+            <p>Currently, I am pursuing a Bachelor of Physical Education at Camarines Norte State College. My academic journey reflects my dedication to personal growth, lifelong learning, and my commitment to becoming an effective educator in the field of physical education.</p>
+        </div>
+    </div>
+
+    <!-- Achievements -->
+<div class="about-item">
+    <i class="ri-trophy-fill about-icon"></i>
+    <div class="about-text">
+        <h2>Achievements</h2>
+        <p><i class="ri-checkbox-circle-fill achievement-icon"></i> NC II Holder in Organic Agriculture Production (OAP) - TESDA</p>
+        <p><i class="ri-checkbox-circle-fill achievement-icon"></i> Bronze Medalist, Regional SCUAA Basketball Tournament</p>
+        <p><i class="ri-checkbox-circle-fill achievement-icon"></i> Bronze Medalist, Intertown Basketball - Governor's Cup</p>
+        <p><i class="ri-checkbox-circle-fill achievement-icon"></i> CHAMPION/MVP, 1Day League Basketball INTERSTAKE</p>
+        <p><i class="ri-checkbox-circle-fill achievement-icon"></i> Dean's Lister, Academic Year 2024-2025</p>
+    </div>
+</div>
+
+</section>
+
+
+        <!-- FOOTER -->
+<footer class="footer">
+    <p>&copy; 2025 Jericho Convencido</p>
+    <div class="footer-icons">
+        <a href="https://www.facebook.com/jericho.convencido.30"><i class="ri-facebook-circle-fill"></i></a>
+        <a href="mailto:jericho.convencido30@gmail.com"><i class="ri-mail-fill"></i></a>
+        <a href="https://wa.me/yourphonenumber" target="_blank"><i class="ri-whatsapp-fill"></i></a>
+        <a href="https://t.me/yourtelegram" target="_blank"><i class="ri-telegram-fill"></i></a>
+    </div>
+</footer>
+
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Hamburger toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navbar = document.querySelector('.navbar');
+
+        hamburger.addEventListener('click', () => {
+            navbar.classList.toggle('show');
+        });
+
+        // Navbar link click to show content
+        const links = document.querySelectorAll('.navbar a');
+        const pages = document.querySelectorAll('section');
+
+        links.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // Remove active class from all links
+                links.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                // Hide all sections
+                pages.forEach(page => page.style.display = 'none');
+
+                // Show selected section
+                const target = link.getAttribute('data-target');
+                document.getElementById(target).style.display = 'flex';
+            });
+        });
+
+        // Show only homepage by default
+        pages.forEach(page => {
+            if (page.id !== 'home') {
+                page.style.display = 'none';
+            } else {
+                page.style.display = 'flex';
+            }
+        });
+    </script>
+
+    <script>
+    const imgBox = document.querySelector('.home-image .img-box');
+
+    imgBox.addEventListener('click', () => {
+        // Toggle the glow class
+        imgBox.classList.add('glow');
+
+        // Remove the glow after 0.5s
+        setTimeout(() => {
+            imgBox.classList.remove('glow');
+        }, 500);
+    });
+</script>
+
+<script>
+    // Create the glowing basketball element
+const glowBall = document.createElement('div');
+glowBall.classList.add('basketball-glow');
+document.body.appendChild(glowBall);
+
+// Move the glow ball with the mouse
+document.addEventListener('mousemove', e => {
+    glowBall.style.left = e.pageX + 'px';
+    glowBall.style.top = e.pageY + 'px';
+});
+
+// Trigger glow effect on click
+document.addEventListener('click', () => {
+    glowBall.style.boxShadow = '0 0 25px 10px orangered';
+    setTimeout(() => {
+        glowBall.style.boxShadow = '0 0 15px 5px orangered';
+    }, 300);
+});
+
+</script>
+
+
+
+</body>
+</html>
